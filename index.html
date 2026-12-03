@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="images/sorting-hat.png" type="image/png" />
+    <link rel="stylesheet" href="style.css" />
+    <title>The Sorting Hat</title>
+  </head>
+  <body>
+    <section id="start-screen" class="screen">
+      <img class="sorting-hat" src="images/sorting-hat.png" alt="" />
+      <h1>Sorting Hat</h1>
+      <h2>Welcome to Hogwarts!</h2>
+      <p>
+        By answering 10 personality questions, you will be sorted into the house
+        that best suits your personality!
+      </p>
+      <button id="start-button" class="btn">Start</button>
+    </section>
+
+    <section id="quiz-screen" class="screen">
+      <p id="progress"></p>
+      <h2 id="question-text"></h2>
+      <ul id="answers"></ul>
+      <button id="next-button" class="btn">Next</button>
+    </section>
+
+    <section id="tie-screen" class="screen">
+      <h1>The Hat is torn</h1>
+      <p>
+        You are a special case, and the Hat cannot decide which house you belong
+        to! You can choose in which house you want to be, or you can let the Hat
+        choose for you.
+      </p>
+      <div id="tie-choices"></div>
+      <button id="tie-choose-button" class="btn">Let the Hat choose</button>
+    </section>
+
+    <section id="result-screen" class="screen">
+      <div class="result-card">
+        <h1>Your House</h1>
+        <img id="house-crest" class="crest" alt="" />
+        <h2 id="house-name"></h2>
+        <p id="house-description"></p>
+        <ul id="house-traits"></ul>
+        <button id="restart-button" class="btn">Restart</button>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>

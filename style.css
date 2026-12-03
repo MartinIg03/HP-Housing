@@ -1,0 +1,408 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.2rem;
+  text-align: center;
+  margin: 0 auto;
+  padding: 1rem;
+  max-width: 1200px;
+  background-color: #d2d2d2;
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("images/hogwarts-bg.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+h1,
+h2 {
+  font-family: "Cinzel", serif;
+  margin-bottom: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.sorting-hat {
+  width: 120px;
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  font-size: 1.5rem;
+  width: 100%;
+  max-width: 42rem;
+}
+
+#progress {
+  font-size: 1rem;
+  margin: 0.25rem 0;
+}
+
+.btn {
+  cursor: pointer;
+  background-color: #d3a625;
+  box-shadow: 0 4px #740001;
+  border: none;
+  border-radius: 15px;
+  color: #740001;
+  padding: 10px 20px;
+  text-align: center;
+  max-width: 100%;
+  white-space: normal;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.btn:active {
+  box-shadow: 0 2px #740001;
+  transform: translateY(2px);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.btn:disabled:active {
+  transform: none;
+  box-shadow: 0 4px #740001;
+}
+.answer-btn {
+  background-color: #740001;
+  color: #ffffff;
+}
+
+.tie-btn {
+  background: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+  font-family: "Cinzel", serif;
+}
+
+.tie-btn:active {
+  box-shadow: none;
+  transform: none;
+}
+
+.crest {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+
+.answer-btn.selected {
+  background-color: #d3a625;
+  color: #740001;
+  outline: 3px solid #740001;
+}
+
+#answers {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  width: 100%;
+  max-width: 42rem;
+}
+
+#house-traits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  width: 100%;
+}
+
+#house-traits li {
+  border: 2px solid var(--house-accent, #d3a625);
+  border-radius: 999px;
+  padding: 0.25rem 1rem;
+}
+
+.result-card {
+  background-color: var(--house-main, #2f2f2f);
+  color: var(--house-text, #ffffff);
+  border: 4px solid var(--house-accent, #d3a625);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  width: 100%;
+  max-width: 36rem;
+  animation: reveal 0.6s ease;
+}
+
+.result-card h1,
+.result-card h2 {
+  color: var(--house-accent, #d3a625);
+}
+
+#house-crest {
+  width: 220px;
+  max-width: 100%;
+}
+
+#restart-button {
+  background-color: var(--house-accent, #d3a625);
+  color: var(--house-main, #2f2f2f);
+}
+
+#result-screen[data-house="gryffindor"] {
+  --house-main: #740001;
+  --house-accent: #d3a625;
+  --house-text: #ffffff;
+}
+
+#result-screen[data-house="slytherin"] {
+  --house-main: #1a472a;
+  --house-accent: #aaaaaa;
+  --house-text: #ffffff;
+}
+
+#result-screen[data-house="ravenclaw"] {
+  --house-main: #0e1a40;
+  --house-accent: #946b2d;
+  --house-text: #ffffff;
+}
+
+#result-screen[data-house="hufflepuff"] {
+  --house-main: #ecb939;
+  --house-accent: #372e29;
+  --house-text: #372e29;
+}
+
+#tie-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 0.75rem;
+  width: 100%;
+}
+
+.tie-btn .crest {
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
+}
+
+.tie-btn:hover .crest {
+  transform: translateY(-8px);
+  filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.3));
+}
+
+.tie-btn:active .crest {
+  transform: translateY(2px);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+.screen {
+  display: none;
+}
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 2rem);
+  min-height: calc(100dvh - 2rem);
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+  }
+
+  .sorting-hat {
+    width: 88px;
+    margin-bottom: 0.25rem;
+  }
+
+  .btn {
+    padding: 0.45rem 0.75rem;
+  }
+
+  #answers {
+    gap: 0.35rem;
+    margin: 0.35rem 0;
+  }
+
+  .answer-btn {
+    padding: 0.4rem 0.65rem;
+    font-size: 1rem;
+    line-height: 1.15;
+  }
+
+  .result-card {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .result-card p {
+    font-size: 1rem;
+    margin: 0.35rem 0;
+  }
+
+  #house-crest {
+    width: 120px;
+  }
+
+  #house-traits {
+    font-size: 0.95rem;
+    gap: 0.3rem;
+    margin: 0.35rem 0;
+  }
+
+  #house-traits li {
+    padding: 0.15rem 0.5rem;
+  }
+
+  #tie-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0.25rem 0;
+  }
+
+  .tie-btn {
+    min-width: 0;
+    gap: 0.2rem;
+    padding: 0.35rem;
+    font-size: 0.95rem;
+  }
+
+  .tie-btn .crest {
+    width: 90px;
+    max-width: 100%;
+  }
+}
+
+@media (max-height: 520px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1rem;
+  }
+
+  p {
+    font-size: 1rem;
+    margin: 0.25rem 0;
+  }
+
+  .screen.active {
+    padding-block: 0.25rem;
+  }
+
+  .sorting-hat {
+    width: 64px;
+    margin-bottom: 0.2rem;
+  }
+
+  .btn {
+    padding: 0.35rem 0.65rem;
+  }
+
+  #answers {
+    gap: 0.25rem;
+    margin: 0.25rem 0;
+  }
+
+  .answer-btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.1;
+  }
+
+  #tie-choices {
+    gap: 0.35rem;
+    margin: 0.25rem 0;
+  }
+
+  .tie-btn {
+    gap: 0.1rem;
+    padding: 0.25rem;
+    font-size: 0.85rem;
+  }
+
+  .tie-btn .crest {
+    width: 72px;
+  }
+
+  .result-card {
+    padding: 0.5rem;
+  }
+
+  .result-card p {
+    font-size: 0.9rem;
+    margin: 0.25rem 0;
+  }
+
+  #house-crest {
+    width: 64px;
+  }
+
+  #house-traits {
+    font-size: 0.85rem;
+    gap: 0.25rem;
+    margin: 0.25rem 0;
+  }
+
+  #house-traits li {
+    padding: 0.1rem 0.4rem;
+  }
+}
+
+@media (max-height: 520px) and (min-width: 481px) {
+  #tie-choices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tie-btn .crest {
+    width: 48px;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
